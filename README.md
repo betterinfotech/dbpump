@@ -29,7 +29,7 @@ bounded memory consumption.
 - Up to **1.49 million rows per second** import throughput.
 - **100 million records** exported in under 69 seconds.
 - **14.6x compression** using Parquet and Zstandard.
-- **153 MiB peak memory** during a 100 million record export.
+- Only **160 MB peak memory** when exporting 100 million records from a 7.44 GB database.
 - All four supported migration paths tested with 10 million records.
 
 ## Supported Database Platforms
@@ -246,12 +246,12 @@ dbpump import --target postgresql --host 127.0.0.1 --database targetdb --usernam
 | Records exported | 100,000,000 |
 | Export duration | 68.87 seconds |
 | Export throughput | 1,452,028 rows/sec |
-| Original database size | 7,093.91 MiB |
-| Compressed Parquet size | 485.72 MiB |
+| Original database size | 7.44 GB |
+| Compressed Parquet size | 509 MB |
 | Compression ratio | 14.6x |
-| Baseline memory | 46.95 MiB |
-| Peak memory | 153.07 MiB |
-| Additional peak memory | 106.12 MiB |
+| Baseline memory | 49 MB |
+| Peak memory | 160 MB |
+| Additional peak memory | 111 MB |
 
 Benchmarks were conducted on a local development machine using
 synthetic datasets. Import throughput excludes export time.
