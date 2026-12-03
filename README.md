@@ -16,9 +16,10 @@ DBPump is a high-performance database migration engine designed
 for high-volume data movement, database export, restore and
 cross-platform migration.
 
-Inspired by Oracle Data Pump, DBPump combines native database
-bulk-loading technologies with a unified, database-independent
-interface.
+DBPump combines native database bulk-loading technologies
+with a unified, database-independent interface, enabling
+high-performance data movement between different database
+platforms.
 
 DBPump uses Apache Arrow, ADBC, Apache Parquet and Zstandard
 compression to deliver high-throughput data transfer with
