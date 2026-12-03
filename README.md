@@ -88,30 +88,71 @@ A portable `.pump` directory contains:
 
 ## Installation
 
-The initial public preview supports Windows x64 and CPython 3.14.
+### System Requirements
 
-Install using uv:
+- Windows 10 or Windows 11 (64-bit).
+- Python 3.14 (64-bit).
+- Internet connection for initial dependency installation.
+
+DBPump is distributed as a compiled Python wheel (.whl).
+No source code compilation is required.
+
+### Option 1: Download and Install
+
+1. Visit the [DBPump Releases](https://github.com/betterinfotech/dbpump/releases) page.
+2. Download `dbpump-0.1.0-cp314-cp314-win_amd64.whl`.
+3. Open PowerShell.
+4. Run the following commands:
 
 ```powershell
-uv venv --python 3.14
-.\.venv\Scripts\Activate.ps1
+cd "$HOME\Downloads"
 
-uv pip install https://github.com/betterinfotech/dbpump/releases/download/v0.1.0/dbpump-0.1.0-cp314-cp314-win_amd64.whl
+py -3.14 -m pip install .\dbpump-0.1.0-cp314-cp314-win_amd64.whl
 ```
 
-Alternatively, download the compiled wheel from:
+### Option 2: Install Using uv (Recommended)
 
-[DBPump Releases](https://github.com/betterinfotech/dbpump/releases)
+If you have uv installed, you can install DBPump directly
+from GitHub without manually downloading the wheel.
+
+```powershell
+uv tool install --python 3.14 https://github.com/betterinfotech/dbpump/releases/download/v0.1.0/dbpump-0.1.0-cp314-cp314-win_amd64.whl
+```
+
+If you do not have uv installed, see the
+[uv installation guide](https://docs.astral.sh/uv/getting-started/installation/).
 
 ## Getting Started
 
+Once installed, DBPump is available directly from PowerShell.
+
+Verify the installation:
+
 ```powershell
 dbpump info
+```
+
+Display supported databases:
+
+```powershell
 dbpump drivers
+```
+
+Display available commands:
+
+```powershell
+dbpump --help
+```
+
+Display export and import options:
+
+```powershell
 dbpump export --help
 dbpump import --help
 ```
 
+You are now ready to export, restore and migrate databases.
+Follow the Quick Start Demo below to perform your first migration.
 ## Quick Start Demo
 
 Try DBPump with one million records without requiring
